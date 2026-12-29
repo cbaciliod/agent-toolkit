@@ -1,8 +1,50 @@
-# Plantilla del reporte de `review`
+# Plantillas del reporte de `review`
 
-Léela al escribir el reporte, no antes. Si se pidió otro idioma, traduce etiquetas y texto; el código,
-las rutas y los iconos no cambian. Omite las secciones vacías, salvo la de verificación. Escribe para
-quien va a corregir: qué pasa en ejecución y cómo se arregla, sin jerga del skill.
+Léelas al escribir el reporte, no antes. Hay dos formatos:
+
+| Formato | Cuándo |
+|---|---|
+| **Corto** (por defecto) | Lo que se muestra al usuario y se publica en el PR |
+| **Completo** | Si el usuario lo pide, o si hay bloqueadores que necesitan explicación y código |
+
+Si se pidió otro idioma, traduce etiquetas y texto; el código, las rutas y los iconos no cambian.
+Escribe para quien va a corregir: qué pasa en ejecución y cómo se arregla, sin jerga del skill.
+
+## Niveles
+
+| Nivel | Significado | ¿Frena el merge? |
+|---|---|---|
+| ❌ Bloqueador | Expone datos, afecta dinero, pierde mensajes, rompe un contrato o no compila | Sí |
+| 🔧 Debe corregirse | Falla en un caso realista pero acotado | Sí, hasta corregirlo |
+| ❓ Consulta | No se puede confirmar solo leyendo el código | Hasta que respondan |
+| 💡 Opcional | Mejora menor | No |
+
+## Formato corto
+
+Una fila por hallazgo, ordenadas por nivel. El hallazgo dice qué falla y con qué entrada; la propuesta,
+el cambio exacto. Si algo impide fusionar (conflictos, hilos abiertos, CI en rojo), va antes de la
+tabla con ⛔. Lo que no se pudo comprobar se dice en "No verificado"; si no hay nada, omite esa línea.
+
+````markdown
+## Revisión PR #{n}
+
+**Veredicto:** {✅ Sin bloqueadores | ❌ {n} bloqueadores | ⚠️ No verificado: {razón}}{, con {n} consultas antes de aprobar}
+
+| # | Nivel | Dónde | Hallazgo | Propuesta |
+|---|---|---|---|---|
+| 1 | {nivel} | `{Archivo}:{línea}` | {qué falla y con qué entrada} | {cambio exacto} |
+
+**Verificado:** {tests y dónde corrieron} · {x}/{y} líneas nuevas cubiertas · {conflictos e hilos}
+**No verificado:** {qué y por qué}
+````
+
+Sin hallazgos, cambia la tabla por "Sin hallazgos" y conserva la línea de verificado.
+Fuera del bloque publicable, indica al usuario la acción recomendada: `APPROVE`, `COMMENT` o
+`REQUEST_CHANGES`.
+
+## Formato completo
+
+Omite las secciones vacías, salvo la de verificación.
 
 ````markdown
 ## Revisión PR #{n} — {título}
@@ -39,7 +81,7 @@ quien va a corregir: qué pasa en ejecución y cómo se arregla, sin jerga del s
 
 - `{ruta}:{línea}` — {lo que no se pudo confirmar leyendo el código}
 
-<details><summary>💡 Nits ({n})</summary>
+<details><summary>💡 Opcionales ({n})</summary>
 
 - `{ruta}:{línea}` — {sugerencia}
 </details>
