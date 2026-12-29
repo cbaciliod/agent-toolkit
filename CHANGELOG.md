@@ -6,6 +6,18 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es/1.0.0/) y el v
 
 ---
 
+## [1.5.0] - 2026-12-29
+
+### Added
+
+- feat(java-dev-technical): nuevo skill para servicios Java Spring Boot con `review`, `scan` y `pr-fix`; incluye scripts de toolchain, sweep y cobertura de líneas nuevas
+
+### Changed
+
+- chore(repo): renombrar el repositorio de `skills` a `agent-toolkit`
+
+---
+
 ## [1.4.0] - 2026-11-23
 
 ### Added

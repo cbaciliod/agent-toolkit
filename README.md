@@ -1,4 +1,4 @@
-# Claude Code Skills
+# Agent Toolkit
 
 Colección de skills para Claude Code usadas en proyectos de Novopayment.
 
@@ -120,11 +120,25 @@ Valida servicios Go sobre go-bricks y sus PRs: toolchain, uso de go-bricks, SQL,
 
 > Los skills `go-dev-technical`, `novo-legacy-migration-context` y `novo-legacy-migration-endpoint` se toman de la base [galopez-shark/skills](https://github.com/galopez-shark/skills) (`legacy/` y `review/go-dev-technical`) y se sincronizan desde ahí; no se editan localmente.
 
+---
+
+### [`java-dev-technical`](./java-dev-technical/)
+
+Valida servicios Java Spring Boot (WebFlux y MVC) y sus PRs: toolchain, PCI, SQL, dinero, código reactivo, transacciones, RabbitMQ, concurrencia, capas, JPA y tests.
+
+|Subcomando|Qué hace|
+|------------|----------|
+|`review <PR_URL>`|Revisión con evidencia de un PR|
+|`scan <path>`|Auditoría de un servicio con roadmap de remediación por fases|
+|`pr-fix <PR>`|Atiende comentarios de CodeRabbit, reviewers y CI|
+
+**Requiere:** `gh` con sesión, Git Bash y Perl (incluido en Git para Windows), un JDK de la versión del proyecto y credenciales de GitHub Packages (`GITHUB_USERNAME` / `GITHUB_TOKEN`) para compilar en local; sin ellas usa el resultado del CI.
+
 ## Instalación
 
 ```bash
 # Clonar en el directorio de skills de Claude Code
-git clone git@github.com:cbaciliod/skills.git ~/.claude/skills
+git clone git@github.com:cbaciliod/agent-toolkit.git ~/.claude/skills
 ```
 
 O agregar la ruta local en la configuración de Claude Code.
