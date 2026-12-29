@@ -21,26 +21,51 @@ Escribe para quien va a corregir: qué pasa en ejecución y cómo se arregla, si
 
 ## Formato corto
 
-Una fila por hallazgo, ordenadas por nivel. El hallazgo dice qué falla y con qué entrada; la propuesta,
-el cambio exacto. Si algo impide fusionar (conflictos, hilos abiertos, CI en rojo), va antes de la
-tabla con ⛔. Lo que no se pudo comprobar se dice en "No verificado"; si no hay nada, omite esa línea.
+Hallazgos en texto, no en tabla: con rutas y frases largas GitHub aprieta las columnas y se lee mal.
+Mismo estilo que `go-dev-technical`: etiqueta, archivo, problema y propuesta por separado, y la
+verificación plegada. Numera de corrido y omite los niveles vacíos. Si algo impide fusionar (conflictos,
+hilos abiertos, CI en rojo), va primero con ⛔.
+
+Etiquetas: `[pci]` `[sql]` `[dinero]` `[reactivo]` `[tx]` `[mensajería]` `[concurrencia]` `[errores]`
+`[capas]` `[jpa]` `[contrato]` `[config]` `[tests]` `[naming]` `[docs]`.
 
 ````markdown
-## Revisión PR #{n}
+## Revisión PR #{n} — {título}
 
-**Veredicto:** {✅ Sin bloqueadores | ❌ {n} bloqueadores | ⚠️ No verificado: {razón}}{, con {n} consultas antes de aprobar}
+{✅ **Sin bloqueadores** | ❌ **{n} bloqueadores** | ⚠️ **No verificado:** {razón}}. {Resumen en una frase.}
 
-| # | Nivel | Dónde | Hallazgo | Propuesta |
-|---|---|---|---|---|
-| 1 | {nivel} | `{Archivo}:{línea}` | {qué falla y con qué entrada} | {cambio exacto} |
+### {❌ Bloqueadores | 🔧 Debe corregirse | ❓ Consultas}
 
-**Verificado:** {tests y dónde corrieron} · {x}/{y} líneas nuevas cubiertas · {conflictos e hilos}
-**No verificado:** {qué y por qué}
+**1. `[etiqueta]` {título corto}**
+📁 `{ruta/Archivo.java}:{línea}`
+
+**Problema:** {qué pasa en ejecución y con qué entrada. Varios ejemplos, en lista.}
+
+**Propuesta:** {cambio concreto, o la pregunta al autor}
+```java
+// solo si el código aclara más que la frase
+```
+
+---
+
+### 💡 Opcionales
+
+- [ ] **`{Archivo.java}:{línea}`** — `[etiqueta]` {problema}. {Propuesta}.
+
+<details>
+<summary>📊 Qué se verificó</summary>
+
+- ✅ {tests y dónde corrieron}
+- ✅ {x}/{y} líneas nuevas cubiertas
+- ✅ {conflictos e hilos}
+- ⚠️ No verificado: {qué y por qué}
+
+</details>
 ````
 
-Sin hallazgos, cambia la tabla por "Sin hallazgos" y conserva la línea de verificado.
-Fuera del bloque publicable, indica al usuario la acción recomendada: `APPROVE`, `COMMENT` o
-`REQUEST_CHANGES`.
+Sin hallazgos, deja solo el veredicto y la verificación. Un ⚠️ que pueda cambiar el veredicto va
+también arriba, no solo en la parte plegada. Fuera del bloque publicable, indica al usuario la acción
+recomendada: `APPROVE`, `COMMENT` o `REQUEST_CHANGES`.
 
 ## Formato completo
 

@@ -2,7 +2,7 @@
 name: java-dev-technical
 description: "Validador técnico de servicios Java Spring Boot (WebFlux y MVC) y de sus PRs. Tres subcomandos: (1) review <PR_URL> compila, corre tests y linters en un worktree aislado, mide la cobertura de las líneas nuevas y valida PCI, SQL, dinero, código reactivo, transacciones, mensajería RabbitMQ, concurrencia, errores, capas, JPA, dependencias y tests; (2) scan <path> audita un servicio existente y arma un roadmap de remediación por fases; (3) pr-fix <PR> atiende los comentarios de CodeRabbit, revisores y CI. Activa este skill cuando el mensaje contenga (sin distinguir mayúsculas) palabras como: java-dev-technical, revisar PR java, review java, revisar spring boot, auditar microservicio java, comentarios del PR java, webflux review. Para Go usa go-dev-technical; para migrar de versión usa migrate-spring-boot-java25. Si la intención no es clara, pregunta ¿quieres revisar un PR, auditar un servicio o atender comentarios de un PR Java?"
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   domain: review
   related-skills: common:pr-review, common:security-baseline, backend:java-webflux-reactive, backend:api-design-rest, migrate-spring-boot-java25, go-dev-technical
 hooks:
@@ -162,7 +162,9 @@ respuesta con el formato corto y limpia:
 git worktree remove --force "$TMP/pr<N>" && git worktree prune && git branch -D pr-<N>
 ```
 
-Cierra ofreciendo publicarlo. No lo publiques por tu cuenta.
+Abre el archivo con `code "<ruta absoluta>"` y da la ruta completa. Cierra ofreciendo publicarlo; no lo
+publiques por tu cuenta. Para corregir una review ya publicada, edítala en vez de crear otra:
+`gh api -X PUT repos/<owner>/<repo>/pulls/<N>/reviews/<id> -F body=@<archivo>`.
 
 ## Severidad
 
