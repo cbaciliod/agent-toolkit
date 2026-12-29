@@ -6,6 +6,19 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es/1.0.0/) y el v
 
 ---
 
+## [1.5.1] - 2026-12-29
+
+### Changed
+
+- feat(java-dev-technical): formato corto en tabla para los hallazgos de `review` y nivel "Consulta"
+- docs(java-dev-technical): usar el reporte JaCoCo del CI cuando no se puede compilar en local
+
+### Fixed
+
+- fix(java-dev-technical): conteo de líneas del PR, que se rompía al recibir argumentos
+
+---
+
 ## [1.5.0] - 2026-12-29
 
 ### Added

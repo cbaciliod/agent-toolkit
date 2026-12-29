@@ -2,7 +2,7 @@
 name: java-dev-technical
 description: "Validador técnico de servicios Java Spring Boot (WebFlux y MVC) y de sus PRs. Tres subcomandos: (1) review <PR_URL> compila, corre tests y linters en un worktree aislado, mide la cobertura de las líneas nuevas y valida PCI, SQL, dinero, código reactivo, transacciones, mensajería RabbitMQ, concurrencia, errores, capas, JPA, dependencias y tests; (2) scan <path> audita un servicio existente y arma un roadmap de remediación por fases; (3) pr-fix <PR> atiende los comentarios de CodeRabbit, revisores y CI. Activa este skill cuando el mensaje contenga (sin distinguir mayúsculas) palabras como: java-dev-technical, revisar PR java, review java, revisar spring boot, auditar microservicio java, comentarios del PR java, webflux review. Para Go usa go-dev-technical; para migrar de versión usa migrate-spring-boot-java25. Si la intención no es clara, pregunta ¿quieres revisar un PR, auditar un servicio o atender comentarios de un PR Java?"
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   domain: review
   related-skills: common:pr-review, common:security-baseline, backend:java-webflux-reactive, backend:api-design-rest, migrate-spring-boot-java25, go-dev-technical
 hooks:
@@ -98,6 +98,8 @@ avanza con el paso 4.
   las variables: pídeselas al usuario, nunca busques ni imprimas sus valores.
 - Checkstyle o SpotBugs en verde no significan "sin problemas": muchos repos los configuran para no
   fallar (`failsOnError=false`, `maxAllowedViolations`). Mira el log.
+- Sin compilación local, baja el reporte del CI y úsalo con `diff-coverage.sh`:
+  `gh run download <id> -n java-test-reports-<id>`. Confirma que el run sea del commit de la cabeza.
 - Cobertura: mínimo **70 % de las líneas nuevas**. Di qué línea falta, no solo el porcentaje.
 
 ### 4. Triage y sweep
@@ -138,8 +140,8 @@ PR; título `tipo: descripción` en minúsculas y ≤72 caracteres. El lugar del
 del título) lo define el `CLAUDE.md` del repo; si no dice nada, va en el cuerpo como `Refs:`.
 
 ```bash
-git diff --numstat "$MB" pr-<N> -- 'src/main/*' | awk '{a+=$1} END{print a+0, "prod"}'
-git diff --numstat "$MB" pr-<N> -- 'src/test/*' | awk '{a+=$1} END{print a+0, "test"}'
+git diff --numstat "$MB" pr-<N> -- 'src/main/*' | awk '{a+=$(1)} END{print a+0, "prod"}'
+git diff --numstat "$MB" pr-<N> -- 'src/test/*' | awk '{a+=$(1)} END{print a+0, "test"}'
 ```
 
 **Alcance:** compara el diff con lo que pide el ticket o la descripción. Falta algo, sobra algo o
@@ -154,7 +156,7 @@ justificación en vez de repetir el hallazgo. Si dudas, bájalo a pregunta.
 ### 7. Reporte y limpieza
 
 Escribe el reporte con `references/report-template.md` en `$TMP/pr-<N>-review.md`, muéstralo en la
-respuesta y limpia:
+respuesta con el formato corto y limpia:
 
 ```bash
 git worktree remove --force "$TMP/pr<N>" && git worktree prune && git branch -D pr-<N>
@@ -168,7 +170,8 @@ Cierra ofreciendo publicarlo. No lo publiques por tu cuenta.
 |---|---|
 | **Bloqueador** | Puede exponer datos, mover mal el dinero, perder mensajes, tumbar el servicio, romper un contrato, o no compila |
 | **Debe corregirse** | Falla en un caso realista pero acotado, o deja sin cobertura una ruta de error |
-| **Nit** | Legibilidad o modernización. Nunca bloquea |
+| **Consulta** | No se puede confirmar solo leyendo el código; se pregunta al autor |
+| **Nit (opcional)** | Legibilidad o modernización. Nunca bloquea |
 
 Acción recomendada en GitHub: `REQUEST_CHANGES` solo con bloqueadores o "debe corregirse" abiertos;
-`COMMENT` si solo hay nits; `APPROVE` si no queda nada abierto.
+`COMMENT` si solo hay consultas o nits; `APPROVE` si no queda nada abierto.
