@@ -6,6 +6,14 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es/1.0.0/) y el v
 
 ---
 
+## [1.5.2] - 2026-12-29
+
+### Changed
+
+- feat(java-dev-technical): hallazgos de `review` en texto en lugar de tabla, con el estilo de `go-dev-technical`
+
+---
+
 ## [1.5.1] - 2026-12-29
 
 ### Changed
